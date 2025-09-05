@@ -51,7 +51,7 @@
   (let 
     (
       (incident-id (var-get next-incident-id))
-      (current-time (stacks-block-height))
+      (current-time u1)
     )
     (map-set incidents
       { incident-id: incident-id }
@@ -113,7 +113,7 @@
       (merge incident { 
         assigned-resources: (unwrap! (as-max-len? (append (get assigned-resources incident) resource-id) u10) ERR-INSUFFICIENT-RESOURCES),
         status: STATUS-IN-PROGRESS,
-        updated-at: (stacks-block-height)
+        updated-at: u1
       })
     )
     
@@ -131,7 +131,7 @@
     
     (map-set incidents
       { incident-id: incident-id }
-      (merge incident { status: new-status, updated-at: (stacks-block-height) })
+      (merge incident { status: new-status, updated-at: u1 })
     )
     
     ;; If incident is closed, release allocated resources

@@ -83,7 +83,7 @@
     (
       (feedback-id (var-get next-feedback-id))
       (officer (unwrap! (map-get? officers { officer-id: officer-id }) ERR-OFFICER-NOT-FOUND))
-      (current-time (stacks-block-height))
+      (current-time u1)
     )
     (asserts! (and (>= rating MIN-RATING) (<= rating MAX-RATING)) ERR-INVALID-RATING)
     
@@ -155,7 +155,7 @@
     (
       (officer (unwrap! (map-get? officers { officer-id: officer-id }) ERR-OFFICER-NOT-FOUND))
       (existing-rating (map-get? officer-ratings { officer-id: officer-id, submitter: tx-sender }))
-      (current-time (stacks-block-height))
+      (current-time u1)
     )
     (asserts! (and (>= new-rating MIN-RATING) (<= new-rating MAX-RATING)) ERR-INVALID-RATING)
     (asserts! (is-some existing-rating) ERR-FEEDBACK-NOT-FOUND)
